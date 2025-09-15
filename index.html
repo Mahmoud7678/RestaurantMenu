@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Menu</title>
+  <style>
+    /* 🎨 الوضع الداكن */
+    body {
+      font-family: "Tahoma", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #121212;
+      color: #eee;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #ffcc00; /* ذهبي */
+    }
+
+    /* ✅ الهيدر + القائمة */
+    header {
+      background-color: #1e1e1e;
+      color: #ffcc00;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    }
+
+    nav a {
+      color: #eee;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffcc00;
+    }
+
+    /* ✅ الأقسام */
+    section {
+      margin: 40px auto;
+      width: 80%;
+      max-width: 800px;
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.6);
+    }
+
+    /* ✅ الجداول */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #333;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #333;
+      color: #ffcc00;
+    }
+
+    td {
+      background: #222;
+    }
+
+    /* ✅ القوائم */
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      background: #222;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 6px;
+      color: #ddd;
+    }
+
+    /* ✅ الفوتر */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #1e1e1e;
+      color: #bbb;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+
+    /* ✅ زر العودة للأعلى */
+    #backToTop {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ffcc00;
+      color: #121212;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.3s;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.6);
+    }
+
+    #backToTop:hover {
+      background: #ffaa00;
+    }
+  </style>
+</head>
+<body>
+    
+  <!-- Header Name Restaurant + Navigation -->
+  <header>
+    <h1>Delicious Food Restaurant</h1>
+    <nav>
+      <a href="#Starters">Starters</a> |
+      <a href="#MainDishes">Main Dishes</a> |
+      <a href="#Desserts">Desserts</a> |
+      <a href="#Drinks">Drinks</a>
+    </nav>
+  </header>
+
+  <!-- Starters Section -->
+  <section id="Starters">
+    <h2>Starters</h2>
+    <table>
+      <tr>
+        <th>Dish</th>
+        <th>Description</th>
+        <th>Price</th>
+      </tr>
+      <tr>
+        <td>Green Salad</td>
+        <td>Fresh Vegetables With Special Dressing</td>
+        <td>25 EGP</td>
+      </tr>
+      <tr>
+        <td>Lentil Soup</td>
+        <td>Warm Soup With Oriental Spices</td>
+        <td>20 EGP</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Main Dishes Section -->
+  <section id="MainDishes">
+    <h2>Main Dishes</h2>
+    <table>
+      <tr>
+        <th>Dish</th>
+        <th>Description</th>
+        <th>Price</th>
+      </tr>
+      <tr>
+        <td>Grilled</td>
+        <td>Fresh Beef Grilled Over Charcoal</td>
+        <td>65 EGP</td>
+      </tr>
+      <tr>
+        <td>Pasta Bechamel</td>
+        <td>Pasta With Minced Meat And Creamy Bechamel Sauce</td>
+        <td>55 EGP</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Desserts Section -->
+  <section id="Desserts">
+    <h2>Desserts</h2>
+    <ul>
+      <li>Kunafa With Cream - 30 EGP</li>
+      <li>Om Ali - 20 EGP</li>
+    </ul>
+  </section>
+
+  <!-- Drinks Section -->
+  <section id="Drinks">
+    <h2>Drinks</h2>
+    <ul>
+      <li>Mint Tea - 10 EGP</li>
+      <li>Fresh Orange Juice - 15 EGP</li>
+      <li>Mineral Water - 5 EGP</li>
+    </ul>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Delicious Food Restaurant - All Rights Reserved</p>
+  </footer>
+
+  <!-- زر العودة للأعلى -->
+  <button id="backToTop">↑</button>
+
+  <script>
+    // ✅ زر العودة للأعلى
+    const backToTop = document.getElementById("backToTop");
+
+    window.onscroll = function () {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        backToTop.style.display = "block";
+      } else {
+        backToTop.style.display = "none";
+      }
+    };
+
+    backToTop.onclick = function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  </script>
+
+</body>
+</html>
